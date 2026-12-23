@@ -72,6 +72,33 @@ Set your PostgreSQL password as an environment variable before running the appli
 
 ```bash
 export DB_PASSWORD='your_postgres_password'
+```
+
+## Run the Application
+
+Clone the repository:
+
+```bash
+git clone https://github.com/harshalarbat/springBoot_home-repair-service-hub.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd springBoot_home-repair-service-hub
+```
+
+Run the application:
+
+```bash
+mvn spring-boot:run
+```
+
+The application runs at:
+
+```text
+http://localhost:8080
+```
 
 ## API Endpoints
 
@@ -95,4 +122,66 @@ Base URL: `/api/listings`
 | Method | Endpoint | Description |
 |---|---|---|
 | POST | `/api/listings` | Create a repair listing |
+| GET | `/api/listings` | Get all listings |
+| GET | `/api/listings/{id}` | Get listing by ID |
+| PUT | `/api/listings/{id}` | Replace a listing |
+| PATCH | `/api/listings/{id}` | Partially update a listing |
+| GET | `/api/listings/search?tag={tag}` | Search listings by tag |
+| GET | `/api/listings/by-owner/{ownerId}` | Get listings by owner |
+
+## Sample API Requests
+
+### Create Repair Listing
+
+`POST /api/listings`
+
+```json
+{
+  "title": "Leaking kitchen tap",
+  "description": "Kitchen tap leaks at the base",
+  "tags": ["plumbing"],
+  "ownerId": 1
+}
+```
+
+## HTTP Status Codes
+
+| Status Code | Description |
+|---|---|
+| 200 | Request successful |
+| 201 | Resource created |
+| 400 | Invalid request data |
+| 404 | Resource or owner not found |
+| 409 | Duplicate customer email |
+
+## Update Behaviour
+
+- **PUT:** Replaces the complete resource.
+- **PATCH:** Updates only the fields provided in the request. Omitted and explicit `null` fields are treated as unchanged.
+
+## Testing
+
+The API can be tested using Postman or IntelliJ HTTP Client.
+
+Test the following operations:
+
+- Customer profile creation and retrieval.
+- Repair listing creation and retrieval.
+- Profile and listing updates.
+- Search by tags.
+- Search listings by owner.
+- Invalid input and duplicate email handling.
+- Missing resource and unknown owner handling.
+- Database persistence after application restart.
+
+## Author
+
+**Harshal Arbat**
+
+GitHub: [harshalarbat](https://github.com/harshalarbat)
+
+---
+
+**Project:** Home Repair Service Hub  
+**Module:** Lab 02reate a repair listing |
 | GET | `/api/listings` | Get all listings |
